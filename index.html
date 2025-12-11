@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mianto Kids | Moda Infantil y Accesorios</title>
+    
+    <!-- Meta SEO Básico -->
+    <meta name="description" content="Ropa infantil con estilo y comodidad. Envíos a todo Argentina.">
+    <meta name="keywords" content="ropa bebes, moda infantil, niños, niñas, accesorios">
+
+    <!-- Tipografías de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Librería de Animaciones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- Vinculación al CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- =========================================
+         BARRA DE ANUNCIOS (Novedad)
+    ========================================== -->
+    <div class="top-bar-announcement">
+        <p><i class="fa-solid fa-truck-fast"></i> ¡Envío GRATIS en compras superiores a $60.000! 🚚</p>
+    </div>
+
+    <!-- =========================================
+         HEADER (ENCABEZADO MEJORADO)
+    ========================================== -->
+    <header class="main-header">
+        <div class="container header-content">
+            <!-- Logo con animación de entrada -->
+            <div class="logo-container animate__animated animate__fadeInLeft">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-circle">M</div>
+                    <div class="logo-text-group">
+                        <span class="logo-text">MIANTO KIDS</span>
+                        <span class="logo-slogan">Pequeños con estilo</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Iconos de Acción -->
+            <div class="header-icons animate__animated animate__fadeInRight">
+                <a href="https://maps.app.goo.gl/Wv1uNsM34ToZqz6h8" target="_blank" class="icon-btn tooltip" data-tooltip="Nuestra Tienda">
+                    <i class="fa-solid fa-location-dot"></i>
+                </a>
+                
+                <!-- Buscador (Visual) -->
+                <button class="icon-btn tooltip" data-tooltip="Buscar producto">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <!-- Carrito con contador dinámico -->
+                <button id="cart-btn" class="icon-btn tooltip" data-tooltip="Ver Carrito">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count" id="cart-count-badge">0</span>
+                    </div>
+                </button>
+                
+                <!-- Usuario -->
+                <button id="user-btn" class="icon-btn tooltip" data-tooltip="Mi Cuenta">
+                    <i class="fa-solid fa-user"></i>
+                    <span id="user-status" class="status-dot"></span>
+                </button>
+
+                <!-- Botón Hamburguesa -->
+                <button class="mobile-menu-btn" id="mobile-menu-trigger">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navegación Principal -->
+        <nav class="main-nav" id="main-nav">
+            <div class="mobile-nav-header">
+                <div class="logo-circle small">M</div>
+                <div class="user-greeting">
+                    <span id="mobile-greeting">Hola, Visitante</span>
+                    <small>Bienvenido a Mianto</small>
+                </div>
+                <button class="close-menu-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-link active"><i class="fa-solid fa-house mobile-icon"></i> INICIO</a></li>
+                <li><a href="tienda.html" class="nav-link"><i class="fa-solid fa-shirt mobile-icon"></i> TIENDA</a></li>
+                <li><a href="ofertas.html" class="nav-link"><i class="fa-solid fa-tag mobile-icon"></i> OFERTAS</a></li>
+                <li><a href="nosotros.html" class="nav-link"><i class="fa-solid fa-users mobile-icon"></i> NOSOTROS</a></li>
+                <li><a href="contacto.html" class="nav-link"><i class="fa-solid fa-envelope mobile-icon"></i> CONTACTO</a></li>
+            </ul>
+
+            <div class="mobile-nav-footer">
+                <p>Síguenos en redes:</p>
+                <div class="mobile-socials">
+                    <a href="https://www.instagram.com/mianto_kids/?hl=es" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/5491153482047" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+                <button class="btn-logout-mobile" style="display:none;">Cerrar Sesión</button>
+            </div>
+        </nav>
+        <div class="overlay-menu" id="overlay-menu"></div>
+    </header>
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+    <main>
+
+        <!-- SECCIÓN 1: HERO BANNER -->
+        <section class="hero-section">
+            <div class="hero-slider">
+                <!-- Slide 1 -->
+                <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?q=80&w=2070&auto=format&fit=crop');">
+                    <div class="slide-content animate__animated animate__fadeInUp">
+                        <span class="subtitle-badge">Nueva Colección 2025</span>
+                        <h2>Viste sus sueños de <br><span class="highlight-text">Aventura</span></h2>
+                        <p>Diseños cómodos y divertidos para jugar sin parar.</p>
+                        <a href="tienda.html" class="cta-button pulse-effect">Ver Catálogo <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?q=80&w=2070&auto=format&fit=crop');">
+                     <div class="slide-content">
+                        <span class="subtitle-badge">Accesorios Únicos</span>
+                        <h2>El estilo está en los <br><span class="highlight-text">Detalles</span></h2>
+                        <p>Gorras, mochilas y más para completar su look.</p>
+                        <a href="tienda.html" class="cta-button pulse-effect">Ver Accesorios <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <!-- Indicadores -->
+            <div class="slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+            </div>
+            <!-- Scroll Down Indicator -->
+            <div class="scroll-down-indicator">
+                <i class="fa-solid fa-chevron-down fa-bounce"></i>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: BENEFICIOS -->
+        <section class="benefits-bar">
+            <div class="container benefits-grid">
+                <div class="benefit-item">
+                    <div class="icon-box-benefit">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h4>Envíos a todo el país</h4>
+                        <p>Recibí tu pedido en la puerta de casa.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="icon-box-benefit">
+                        <i class="fa-regular fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h4>Medios de Pago</h4>
+                        <p>Tarjetas, Transferencia y Efectivo.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="icon-box-benefit">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h4>Atención Personalizada</h4>
+                        <p>Te ayudamos con los talles al instante.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: RECIÉN LLEGADOS (SCROLLER CON DATOS PARA DB) -->
+        <section class="latest-products section-padding">
+            <div class="container relative-container">
+                <div class="section-header">
+                    <div class="title-group">
+                        <span class="pre-title">Novedades</span>
+                        <h2 class="section-title">✨ Recién Llegados ✨</h2>
+                    </div>
+                    <a href="tienda.html" class="view-all-link">Ver todo el catálogo <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+                
+                <div class="carousel-wrapper">
+                    <button class="carousel-btn prev-btn" id="prod-prev"><i class="fa-solid fa-chevron-left"></i></button>
+
+                    <div class="products-scroller" id="products-scroller">
+                        
+                        <!-- Producto 1: Kit Natación -->
+                        <!-- NOTA: Añadimos atributos data-* para la "Base de Datos" -->
+                        <div class="product-card" data-id="101" data-name="Kit de Natación" data-price="18500" data-img="https://images.unsplash.com/photo-1519238263496-6362d74c1123?q=80&w=1000&auto=format&fit=crop">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1519238263496-6362d74c1123?q=80&w=1000&auto=format&fit=crop" alt="Traje de baño">
+                                <span class="tag new">NUEVO</span>
+                                <div class="product-overlay">
+                                    <button class="quick-view tooltip" data-tooltip="Vista Rápida"><i class="fa-solid fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="category-text">Playa</span>
+                                <h3>Kit de Natación</h3>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="price">$18.500</p>
+                                <button class="add-to-cart-btn-mini tooltip" data-tooltip="Añadir al Carrito"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Producto 2: Conjunto Playero -->
+                        <div class="product-card" data-id="102" data-name="Conjunto Playero" data-price="15000" data-img="https://i5.walmartimages.com/asr/19b3f4b9-432a-4bce-9210-ac170bd16422.e0d75bcde4f6f00dbe218db182a41080.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF">
+                            <div class="product-image">
+                                <img src="https://i5.walmartimages.com/asr/19b3f4b9-432a-4bce-9210-ac170bd16422.e0d75bcde4f6f00dbe218db182a41080.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Conjunto Verano">
+                                <div class="product-overlay">
+                                    <button class="quick-view tooltip" data-tooltip="Vista Rápida"><i class="fa-solid fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="category-text">Niños</span>
+                                <h3>Conjunto Playero</h3>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                                </div>
+                                <p class="price">$15.000</p>
+                                <button class="add-to-cart-btn-mini tooltip" data-tooltip="Añadir al Carrito"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Producto 3: Gorra -->
+                        <div class="product-card" data-id="103" data-name="Gorra Daddy Chill" data-price="8000" data-img="https://img.kwcdn.com/product/fancy/bb112028-9227-4622-8a05-24f3042a6e9c.jpg?imageMogr2/auto-orient%7CimageView2/2/w/800/q/70/format/webp">
+                            <div class="product-image">
+                                <img src="https://img.kwcdn.com/product/fancy/bb112028-9227-4622-8a05-24f3042a6e9c.jpg?imageMogr2/auto-orient%7CimageView2/2/w/800/q/70/format/webp" alt="Gorra">
+                                <span class="tag hot">HOT</span>
+                                <div class="product-overlay">
+                                    <button class="quick-view tooltip" data-tooltip="Vista Rápida"><i class="fa-solid fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="category-text">Accesorios</span>
+                                <h3>Gorra "Daddy Chill"</h3>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="price">$8.000</p>
+                                <button class="add-to-cart-btn-mini tooltip" data-tooltip="Añadir al Carrito"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Producto 4: Zapatillas -->
+                        <div class="product-card" data-id="104" data-name="Zapatillas Urbanas" data-price="24000" data-img="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=1000&auto=format&fit=crop">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=1000&auto=format&fit=crop" alt="Zapatillas">
+                                <div class="product-overlay">
+                                    <button class="quick-view tooltip" data-tooltip="Vista Rápida"><i class="fa-solid fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="category-text">Calzado</span>
+                                <h3>Zapatillas Urbanas</h3>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                </div>
+                                <p class="price">$24.000</p>
+                                <button class="add-to-cart-btn-mini tooltip" data-tooltip="Añadir al Carrito"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Producto 5: Vestido -->
+                        <div class="product-card" data-id="105" data-name="Vestido Floral Rosa" data-price="19500" data-img="https://images.unsplash.com/photo-1604467794349-0b74285de7e7?q=80&w=1000&auto=format&fit=crop">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1604467794349-0b74285de7e7?q=80&w=1000&auto=format&fit=crop" alt="Vestido Niña">
+                                <span class="tag new">NUEVO</span>
+                                <div class="product-overlay">
+                                    <button class="quick-view tooltip" data-tooltip="Vista Rápida"><i class="fa-solid fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <span class="category-text">Niñas</span>
+                                <h3>Vestido Floral Rosa</h3>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="price">$19.500</p>
+                                <button class="add-to-cart-btn-mini tooltip" data-tooltip="Añadir al Carrito"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <button class="carousel-btn next-btn" id="prod-next"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: CATEGORÍAS VISUALES -->
+        <section class="visual-categories">
+            <div class="container">
+                <div class="category-grid">
+                    <div class="cat-item" style="background-image: url('https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?q=80&w=2069&auto=format&fit=crop');">
+                        <div class="cat-content">
+                            <h3>NIÑAS</h3>
+                            <p>Dulce y cómodo</p>
+                            <a href="tienda.html?cat=ninas" class="cat-link">Ver Todo <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="cat-item" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop');">
+                        <div class="cat-content">
+                            <h3>NIÑOS</h3>
+                            <p>Resistente para jugar</p>
+                            <a href="tienda.html?cat=ninos" class="cat-link">Ver Todo <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="cat-item" style="background-image: url('https://images.unsplash.com/photo-1522771930-78848d9293e8?q=80&w=1000&auto=format&fit=crop');">
+                        <div class="cat-content">
+                            <h3>BEBÉS</h3>
+                            <p>Suavidad total</p>
+                            <a href="tienda.html?cat=bebes" class="cat-link">Ver Todo <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: TESTIMONIOS (NUEVA) -->
+        <section class="testimonials-section section-padding">
+            <div class="container">
+                <h2 class="section-title">Mamás y Papás Felices ❤️</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="user-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cliente">
+                        </div>
+                        <p class="testimonial-text">"La ropa es hermosa y de excelente calidad. ¡A mi hijo le encanta su conjunto de dinosaurios! El envío fue super rápido a Córdoba."</p>
+                        <h4>Valeria M.</h4>
+                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="user-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente">
+                        </div>
+                        <p class="testimonial-text">"La atención por WhatsApp fue genial, me ayudaron con los talles y todo quedó perfecto. Recomiendo Mianto Kids 100%."</p>
+                        <h4>Carlos R.</h4>
+                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="user-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Cliente">
+                        </div>
+                        <p class="testimonial-text">"Los accesorios son únicos, compré una mochila y una gorra y la calidad me sorprendió. Volveré a comprar pronto."</p>
+                        <h4>Sofia L.</h4>
+                        <div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: NEWSLETTER (NUEVA) -->
+        <section class="newsletter-section">
+            <div class="container newsletter-content">
+                <div class="newsletter-text">
+                    <h3>¡Únete al Club Mianto! 💌</h3>
+                    <p>Recibe ofertas exclusivas y novedades antes que nadie.</p>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte!');">
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit">Suscribirme</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+    <footer class="main-footer">
+        <div class="custom-shape-divider-top">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+
+        <div class="container footer-grid">
+            <div class="footer-column brand-col">
+                <div class="logo-link white-logo">
+                    <div class="logo-circle white">M</div>
+                    <span class="logo-text white">MIANTO KIDS</span>
+                </div>
+                <p>Moda infantil pensada para jugar, soñar y crecer. Calidad garantizada y envíos a todo el país.</p>
+                <div class="social-links-footer">
+                    <a href="https://www.instagram.com/mianto_kids/?hl=es" target="_blank" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/5491153482047" target="_blank" class="social-circle"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="tienda.html"><i class="fa-solid fa-chevron-right"></i> Tienda</a></li>
+                    <li><a href="ofertas.html"><i class="fa-solid fa-chevron-right"></i> Ofertas</a></li>
+                    <li><a href="contacto.html"><i class="fa-solid fa-chevron-right"></i> Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contáctanos</h4>
+                <ul class="contact-data">
+                    <li><i class="fa-solid fa-location-dot"></i> Washington 2715, Villa José León Suárez</li>
+                    <li><i class="fa-solid fa-phone"></i> +54 9 11 5348-2047</li>
+                    <li><i class="fa-solid fa-envelope"></i> contacto@miantokids.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Mianto Kids. Diseñado con <i class="fa-solid fa-heart" style="color: #ff4b3a;"></i> para pequeños gigantes.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         MODALES (Estructura necesaria para el JS)
+    ========================================== -->
+    
+    <!-- Modal Login / Registro / Perfil -->
+    <div id="login-modal" class="modal-backdrop">
+        <div class="modal-window login-design">
+            <span class="close-modal">&times;</span>
+            
+            <div id="auth-forms-view">
+                <div class="modal-tabs">
+                    <button class="tab-btn active" data-target="login-tab">Iniciar Sesión</button>
+                    <button class="tab-btn" data-target="register-tab">Registrarse</button>
+                </div>
+                
+                <div class="tab-content active" id="login-tab">
+                    <h3>¡Qué bueno verte de nuevo!</h3>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="login-username" placeholder="Nombre de usuario" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" placeholder="Contraseña" required>
+                        </div>
+                        <button type="submit" class="modal-main-btn">INGRESAR</button>
+                    </form>
+                </div>
+
+                <div class="tab-content" id="register-tab">
+                    <h3>Únete a la familia Mianto</h3>
+                    <form id="register-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="reg-username" placeholder="Nombre completo" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" placeholder="Correo electrónico" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" placeholder="Crear contraseña" required>
+                        </div>
+                        <button type="submit" class="modal-main-btn register-color">CREAR CUENTA</button>
+                    </form>
+                    <div class="switch-helper">
+                        <p>¿Ya tienes cuenta? <a href="#" id="switch-to-login">Inicia Sesión</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vista de Perfil (Cuando está logueado) -->
+            <div id="user-profile-view" style="display: none;">
+                <div class="profile-header-modal">
+                    <div class="avatar-circle-large">U</div>
+                    <h3 id="profile-name-display">Usuario</h3>
+                    <p class="member-badge"><i class="fa-solid fa-star"></i> Cliente Mianto</p>
+                </div>
+                <div class="profile-options">
+                    <button class="profile-btn"><i class="fa-solid fa-box"></i> Mis Pedidos</button>
+                    <button class="profile-btn"><i class="fa-solid fa-heart"></i> Favoritos</button>
+                    <button class="profile-btn"><i class="fa-solid fa-gear"></i> Configuración</button>
+                    <button class="profile-btn logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal Carrito (Ahora mostrará los items reales) -->
+    <div id="cart-modal" class="modal-backdrop">
+        <div class="modal-window cart-design">
+            <span class="close-modal">&times;</span>
+            <div class="cart-content-wrapper">
+                <div class="cart-header">
+                    <h3>Tu Carrito <i class="fa-solid fa-basket-shopping"></i></h3>
+                </div>
+                
+                <!-- Aquí se inyectarán los productos vía JS -->
+                <div id="cart-items-container" class="cart-items-list">
+                    <div class="empty-cart-msg">
+                        <i class="fa-solid fa-cart-arrow-down"></i>
+                        <p>Tu carrito está vacío</p>
+                        <button class="modal-main-btn close-cart-trigger">Ir a comprar</button>
+                    </div>
+                </div>
+
+                <div class="cart-footer">
+                    <div class="cart-total-row">
+                        <span>Total:</span>
+                        <span id="cart-total-display">$0</span>
+                    </div>
+                    <!-- Botón de WhatsApp Dinámico -->
+                    <a href="#" id="whatsapp-checkout-btn" target="_blank" class="modal-main-btn whatsapp-color disabled">
+                        <i class="fa-brands fa-whatsapp"></i> Finalizar Compra
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/5491153482047" class="whatsapp-float animate__animated animate__bounceIn" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Vinculación del Script -->
+    <script src="main.js"></script>
+</body>
+</html>
