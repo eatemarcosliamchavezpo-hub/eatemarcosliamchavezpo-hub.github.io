@@ -4,36 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestra Historia | Mianto Kids</title>
-    
-    <!-- Meta SEO -->
-    <meta name="description" content="Conoce la historia detrás de Mianto Kids. Ropa infantil hecha con amor y dedicación en Argentina.">
-
-    <!-- Fuentes y Estilos -->
+    <meta name="description" content="Conoce la historia detrás de Mianto Kids. Ropa infantil hecha con amor y dedicación.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Animaciones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    
-    <!-- CSS -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- =========================================
-         BARRA DE ANUNCIOS
-    ========================================== -->
-    <div class="top-bar-announcement">
-        <p><i class="fa-solid fa-heart"></i> Gracias por apoyar a los emprendedores locales <i class="fa-solid fa-heart"></i></p>
+    <!-- Panel de Administración -->
+    <div id="admin-panel-bar" class="admin-bar" style="display: none;">
+        <div class="container admin-bar-content">
+            <span><i class="fa-solid fa-user-shield"></i> MODO ADMINISTRADOR (VISUALIZACIÓN)</span>
+            <div class="admin-actions">
+                <small>Edita productos en la Tienda o gestiona comentarios en el Inicio.</small>
+            </div>
+        </div>
     </div>
 
-    <!-- =========================================
-         HEADER (Sincronizado)
-    ========================================== -->
+    <!-- HEADER -->
     <header class="main-header">
         <div class="container header-content">
             <div class="logo-container animate__animated animate__fadeInLeft">
@@ -57,6 +48,7 @@
                     <div class="icon-wrapper">
                         <i class="fa-solid fa-cart-shopping"></i>
                         <span class="cart-count" id="cart-count-badge">0</span>
+                        <div id="cart-timer-indicator" class="timer-dot" style="display: none;"></div>
                     </div>
                 </button>
                 
@@ -85,12 +77,13 @@
                 <li><a href="ofertas.html" class="nav-link"><i class="fa-solid fa-tag mobile-icon"></i> OFERTAS</a></li>
                 <li><a href="nosotros.html" class="nav-link active"><i class="fa-solid fa-users mobile-icon"></i> NOSOTROS</a></li>
                 <li><a href="contacto.html" class="nav-link"><i class="fa-solid fa-envelope mobile-icon"></i> CONTACTO</a></li>
+                <li class="mobile-only-link"><a href="#" id="mobile-cart-link" class="nav-link"><i class="fa-solid fa-cart-shopping mobile-icon"></i> MI CARRITO <span id="mobile-cart-count">(0)</span></a></li>
             </ul>
             <div class="mobile-nav-footer">
                 <p>Síguenos:</p>
                 <div class="mobile-socials">
                     <a href="https://www.instagram.com/mianto_kids/?hl=es" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://wa.me/5491153482047" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://wa.me/59164654519" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
                 <button class="btn-logout-mobile" style="display:none;">Cerrar Sesión</button>
             </div>
@@ -98,12 +91,9 @@
         <div class="overlay-menu" id="overlay-menu"></div>
     </header>
 
-    <!-- =========================================
-         CONTENIDO NOSOTROS
-    ========================================== -->
+    <!-- CONTENIDO NOSOTROS -->
     <main>
         
-        <!-- Hero Section Mejorado -->
         <section class="about-hero animate__animated animate__fadeIn">
             <div class="about-overlay">
                 <span class="subtitle-badge white">Desde José León Suárez</span>
@@ -112,10 +102,8 @@
             </div>
         </section>
 
-        <!-- Sección Historia Detallada -->
         <section class="story-section section-padding">
             <div class="container story-grid">
-                <!-- Imagen con diseño decorativo -->
                 <div class="story-image animate__animated animate__fadeInLeft">
                     <div class="image-wrapper-pro">
                         <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=800&auto=format&fit=crop" alt="Emprendedora Mianto Kids">
@@ -126,31 +114,22 @@
                     </div>
                 </div>
 
-                <!-- Texto Narrativo -->
                 <div class="story-content animate__animated animate__fadeInRight">
                     <h2 class="section-title-left">¿Quiénes Somos?</h2>
                     <div class="text-block">
-                        <p class="highlight-paragraph"><strong>Mianto Kids</strong> es mucho más que una tienda de ropa; es el sueño hecho realidad de una familia argentina.</p>
+                        <p class="highlight-paragraph"><strong>Mianto Kids</strong> es mucho más que una tienda de ropa; es el sueño hecho realidad de una familia.</p>
                         <p>Todo comenzó con un pequeño puesto de venta presencial. Con esfuerzo, mates de por medio y muchas ganas de progresar, fuimos conociendo a cada mamá, a cada abuela y entendiendo lo que realmente buscaban: <strong>ropa resistente para jugar, linda para pasear y accesible para el bolsillo.</strong></p>
                         <p>Hoy, gracias a la tecnología, rompemos las barreras geográficas para llevar esa misma calidez de atención a cada rincón del país.</p>
                     </div>
-                    
                     <div class="features-list">
-                        <div class="feature">
-                            <i class="fa-solid fa-check-circle"></i> <span>Atención personalizada</span>
-                        </div>
-                        <div class="feature">
-                            <i class="fa-solid fa-check-circle"></i> <span>Talles reales</span>
-                        </div>
-                        <div class="feature">
-                            <i class="fa-solid fa-check-circle"></i> <span>Envíos seguros</span>
-                        </div>
+                        <div class="feature"><i class="fa-solid fa-check-circle"></i> <span>Atención personalizada</span></div>
+                        <div class="feature"><i class="fa-solid fa-check-circle"></i> <span>Talles reales</span></div>
+                        <div class="feature"><i class="fa-solid fa-check-circle"></i> <span>Envíos seguros</span></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Nueva Sección: Estadísticas (Social Proof) -->
         <section class="stats-section">
             <div class="container">
                 <div class="stats-grid">
@@ -173,7 +152,6 @@
             </div>
         </section>
 
-        <!-- Carta de la Fundadora -->
         <section class="founder-letter-section section-padding">
             <div class="container">
                 <div class="founder-card-design">
@@ -190,57 +168,40 @@
             </div>
         </section>
 
-        <!-- Sección Valores (Iconos animados mejorados) -->
         <section class="values-section section-padding">
             <div class="container">
                 <h2 class="section-title">Nuestros Pilares</h2>
                 <div class="values-grid">
-                    
                     <div class="value-card hover-effect">
-                        <div class="icon-circle">
-                            <i class="fa-solid fa-heart fa-beat"></i>
-                        </div>
+                        <div class="icon-circle"><i class="fa-solid fa-heart fa-beat"></i></div>
                         <h3>Pasión</h3>
                         <p>Seleccionamos cada prenda con el mismo amor con el que vestimos a nuestros propios hijos.</p>
                     </div>
-
                     <div class="value-card hover-effect">
-                        <div class="icon-circle">
-                            <i class="fa-solid fa-hand-holding-heart"></i>
-                        </div>
+                        <div class="icon-circle"><i class="fa-solid fa-hand-holding-heart"></i></div>
                         <h3>Confianza</h3>
                         <p>Transparencia total en talles, telas y precios. Lo que ves es exactamente lo que recibes.</p>
                     </div>
-
                     <div class="value-card hover-effect">
-                        <div class="icon-circle">
-                            <i class="fa-solid fa-truck-fast"></i>
-                        </div>
+                        <div class="icon-circle"><i class="fa-solid fa-truck-fast"></i></div>
                         <h3>Cercanía</h3>
                         <p>Combinamos la rapidez de la web con la calidez de la atención de barrio por WhatsApp.</p>
                     </div>
-
                 </div>
             </div>
         </section>
 
-        <!-- Call to Action (Instagram) -->
         <section class="about-cta">
             <div class="container">
                 <i class="fa-brands fa-instagram icon-big"></i>
                 <h3>Forma parte de nuestra comunidad</h3>
                 <p>Síguenos para ver novedades, sorteos y fotos de nuestros mini clientes.</p>
-                <a href="https://www.instagram.com/mianto_kids/?hl=es" target="_blank" class="cta-button insta-gradient">
-                    Ir al Instagram
-                </a>
+                <a href="https://www.instagram.com/mianto_kids/?hl=es" target="_blank" class="cta-button insta-gradient">Ir al Instagram</a>
             </div>
         </section>
-
     </main>
 
-    <!-- =========================================
-         FOOTER (Sincronizado)
-    ========================================== -->
+    <!-- FOOTER -->
     <footer class="main-footer">
         <div class="custom-shape-divider-top">
             <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -256,7 +217,7 @@
                 <p>Moda infantil pensada para jugar, soñar y crecer. Calidad garantizada.</p>
                 <div class="social-links-footer">
                     <a href="https://www.instagram.com/mianto_kids/?hl=es" target="_blank" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://wa.me/5491153482047" target="_blank" class="social-circle"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://wa.me/59164654519" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
             <div class="footer-column">
@@ -272,7 +233,7 @@
                 <h4>Contáctanos</h4>
                 <ul class="contact-data">
                     <li><i class="fa-solid fa-location-dot"></i> Washington 2715, Villa José León Suárez</li>
-                    <li><i class="fa-solid fa-phone"></i> +54 9 11 5348-2047</li>
+                    <li><i class="fa-solid fa-phone"></i> +591 64654519</li>
                 </ul>
             </div>
         </div>
@@ -281,9 +242,7 @@
         </div>
     </footer>
 
-    <!-- =========================================
-         MODALES (Sincronizado)
-    ========================================== -->
+    <!-- MODALES -->
     <div id="login-modal" class="modal-backdrop">
         <div class="modal-window login-design">
             <span class="close-modal">&times;</span>
@@ -295,8 +254,8 @@
                 <div class="tab-content active" id="login-tab">
                     <h3>¡Qué bueno verte de nuevo!</h3>
                     <form id="login-form">
-                        <div class="input-group"><i class="fa-solid fa-user"></i><input type="text" id="login-username" placeholder="Nombre de usuario" required></div>
-                        <div class="input-group"><i class="fa-solid fa-lock"></i><input type="password" placeholder="Contraseña" required></div>
+                        <div class="input-group"><i class="fa-solid fa-user"></i><input type="text" id="login-username" placeholder="Usuario / Correo" required></div>
+                        <div class="input-group"><i class="fa-solid fa-lock"></i><input type="password" id="login-password" placeholder="Contraseña" required></div>
                         <button type="submit" class="modal-main-btn">INGRESAR</button>
                     </form>
                 </div>
@@ -325,15 +284,17 @@
         </div>
     </div>
 
-    <!-- Modal Carrito Mejorado -->
+    <!-- Modal Carrito -->
     <div id="cart-modal" class="modal-backdrop">
         <div class="modal-window cart-design">
             <span class="close-modal">&times;</span>
             <div class="cart-content-wrapper">
                 <div class="cart-header">
                     <h3>Tu Carrito <i class="fa-solid fa-basket-shopping"></i></h3>
+                    <div id="cart-timer-display" class="timer-text" style="display:none;">
+                        Expira en: <span id="time-remaining">05:00</span>
+                    </div>
                 </div>
-                
                 <div id="cart-items-container" class="cart-items-list">
                     <div class="empty-cart-msg">
                         <i class="fa-solid fa-cart-arrow-down"></i>
@@ -341,7 +302,6 @@
                         <button class="modal-main-btn close-cart-trigger">Ir a comprar</button>
                     </div>
                 </div>
-
                 <div class="cart-footer">
                     <div class="cart-total-row">
                         <span>Total:</span>
@@ -354,8 +314,22 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal Success -->
+    <div id="success-modal" class="modal-backdrop">
+        <div class="modal-window success-design">
+            <span class="close-modal">&times;</span>
+            <div class="success-content">
+                <i class="fa-solid fa-envelope-circle-check fa-bounce"></i>
+                <h2>¡Gracias por unirte!</h2>
+                <p>Hemos enviado un correo de confirmación a tu dirección.</p>
+                <p><strong>Gracias por apoyar este emprendimiento ❤️</strong></p>
+                <button class="modal-main-btn" onclick="document.getElementById('success-modal').classList.remove('active')">Entendido</button>
+            </div>
+        </div>
+    </div>
     
-    <a href="https://wa.me/5491153482047" class="whatsapp-float animate__animated animate__bounceIn" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://wa.me/59164654519" class="whatsapp-float animate__animated animate__bounceIn" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
 
     <script src="main.js"></script>
 </body>
