@@ -6,7 +6,7 @@
     <title>Tienda | Catálogo Completo</title>
     
     <!-- Meta SEO -->
-    <meta name="description" content="Explora nuestro catálogo de ropa para niños, niñas y bebés. Calidad y precio en un solo lugar.">
+    <meta name="description" content="Catálogo completo de Mianto Kids. Ropa para niños, niñas y bebés. Edición especial.">
 
     <!-- Fuentes y Estilos -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,9 +24,17 @@
 </head>
 <body>
 
-    <!-- =========================================
-         HEADER (Sincronizado)
-    ========================================== -->
+    <!-- Panel de Administración (Visible solo para Pamela/Roberto) -->
+    <div id="admin-panel-bar" class="admin-bar" style="display: none;">
+        <div class="container admin-bar-content">
+            <span><i class="fa-solid fa-pen-to-square"></i> MODO EDICIÓN DE PRODUCTOS</span>
+            <div class="admin-actions">
+                <button onclick="saveAdminChanges()" class="admin-btn-save"><i class="fa-solid fa-floppy-disk"></i> Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER (Sincronizado) -->
     <header class="main-header">
         <div class="container header-content">
             <div class="logo-container animate__animated animate__fadeInLeft">
@@ -50,6 +58,7 @@
                     <div class="icon-wrapper">
                         <i class="fa-solid fa-cart-shopping"></i>
                         <span class="cart-count" id="cart-count-badge">0</span>
+                        <div id="cart-timer-indicator" class="timer-dot" style="display: none;"></div>
                     </div>
                 </button>
                 
@@ -78,12 +87,13 @@
                 <li><a href="ofertas.html" class="nav-link"><i class="fa-solid fa-tag mobile-icon"></i> OFERTAS</a></li>
                 <li><a href="nosotros.html" class="nav-link"><i class="fa-solid fa-users mobile-icon"></i> NOSOTROS</a></li>
                 <li><a href="contacto.html" class="nav-link"><i class="fa-solid fa-envelope mobile-icon"></i> CONTACTO</a></li>
+                <li class="mobile-only-link"><a href="#" id="mobile-cart-link" class="nav-link"><i class="fa-solid fa-cart-shopping mobile-icon"></i> MI CARRITO <span id="mobile-cart-count">(0)</span></a></li>
             </ul>
             <div class="mobile-nav-footer">
                 <p>Síguenos:</p>
                 <div class="mobile-socials">
                     <a href="https://www.instagram.com/mianto_kids/?hl=es" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://wa.me/5491153482047" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://wa.me/59164654519" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
                 <button class="btn-logout-mobile" style="display:none;">Cerrar Sesión</button>
             </div>
@@ -91,22 +101,19 @@
         <div class="overlay-menu" id="overlay-menu"></div>
     </header>
 
-    <!-- =========================================
-         CONTENIDO TIENDA
-    ========================================== -->
+    <!-- CONTENIDO TIENDA -->
     <main class="shop-main section-padding">
         
-        <!-- Banner Superior -->
         <div class="shop-banner animate__animated animate__fadeIn">
             <div class="container">
                 <h1>Catálogo Completo</h1>
-                <p>Calidad, diseño y confort para cada etapa de su crecimiento.</p>
+                <p>Explora lo mejor para tus pequeños. <span id="admin-hint" style="display:none; font-size: 0.8rem; background: rgba(0,0,0,0.5); padding: 5px; border-radius: 5px;">(Haz clic en textos/precios para editar)</span></p>
             </div>
         </div>
 
         <div class="container shop-layout">
             
-            <!-- BARRA LATERAL (FILTROS) -->
+            <!-- FILTROS -->
             <aside class="shop-sidebar animate__animated animate__fadeInLeft">
                 <div class="sidebar-header-mobile">
                     <h3>Filtros</h3>
@@ -148,10 +155,9 @@
                 </div>
             </aside>
 
-            <!-- GRILLA DE PRODUCTOS -->
+            <!-- PRODUCTOS -->
             <section class="shop-grid-container">
                 
-                <!-- Toolbar Superior -->
                 <div class="shop-toolbar">
                     <button id="mobile-filter-btn"><i class="fa-solid fa-filter"></i> Filtrar</button>
                     
@@ -167,271 +173,289 @@
 
                 <div class="products-grid shop-page-grid" id="products-grid">
                     
-                    <!-- NIÑOS (Data Attributes Agregados) -->
-                    <div class="product-card" data-id="201" data-name="Remera Rayas Surf" data-price="12000" data-category="ninos" data-img="https://images.unsplash.com/photo-1519457431-44ccd64a579b?q=80&w=600&auto=format&fit=crop">
+                    <!-- NIÑOS -->
+                    <div class="product-card" id="prod-201" data-id="201" data-name="Remera Rayas Surf" data-price="12000" data-category="ninos" data-img="https://images.unsplash.com/photo-1519457431-44ccd64a579b?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?q=80&w=600&auto=format&fit=crop" alt="Remera">
-                            <div class="product-overlay">
-                                <button class="quick-view"><i class="fa-solid fa-eye"></i></button>
-                            </div>
+                            <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?q=80&w=600&auto=format&fit=crop" alt="Remera" class="editable-img">
+                            <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('201')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niños</span>
-                            <h3>Remera Rayas Surf</h3>
-                            <p class="price">$12.000</p>
+                            <h3 class="editable-text" data-field="name">Remera Rayas Surf</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">12.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="202" data-name="Short de Baño" data-price="9000" data-category="ninos" data-img="https://img.kwcdn.com/product/fancy/bb112028-9227-4622-8a05-24f3042a6e9c.jpg">
+                    <div class="product-card" id="prod-202" data-id="202" data-name="Short de Baño" data-price="9000" data-category="ninos" data-img="https://img.kwcdn.com/product/fancy/bb112028-9227-4622-8a05-24f3042a6e9c.jpg">
                         <div class="product-image">
-                            <img src="https://img.kwcdn.com/product/fancy/bb112028-9227-4622-8a05-24f3042a6e9c.jpg" alt="Short">
+                            <img src="https://img.kwcdn.com/product/fancy/bb112028-9227-4622-8a05-24f3042a6e9c.jpg" alt="Short" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('202')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niños</span>
-                            <h3>Short de Baño</h3>
-                            <p class="price">$9.000</p>
+                            <h3 class="editable-text" data-field="name">Short de Baño</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">9.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="203" data-name="Zapatillas Urbanas" data-price="15000" data-category="ninos" data-img="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-203" data-id="203" data-name="Zapatillas Urbanas" data-price="15000" data-category="ninos" data-img="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=600&auto=format&fit=crop" alt="Zapatillas">
+                            <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=600&auto=format&fit=crop" alt="Zapatillas" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('203')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niños</span>
-                            <h3>Zapatillas Urbanas</h3>
-                            <p class="price">$15.000</p>
+                            <h3 class="editable-text" data-field="name">Zapatillas Urbanas</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">15.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="204" data-name="Gorra Roja Básica" data-price="14500" data-category="ninos" data-img="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-204" data-id="204" data-name="Gorra Roja Básica" data-price="14500" data-category="ninos" data-img="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?q=80&w=600&auto=format&fit=crop" alt="Gorra">
+                            <img src="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?q=80&w=600&auto=format&fit=crop" alt="Gorra" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('204')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niños</span>
-                            <h3>Gorra Roja Básica</h3>
-                            <p class="price">$14.500</p>
+                            <h3 class="editable-text" data-field="name">Gorra Roja Básica</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">14.500</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="205" data-name="Camisa a Cuadros" data-price="16000" data-category="ninos" data-img="https://www.lacasitadeblanca.es/resources/cache/camisa-para-nino-de-algodon-coleccion-leicester-712493-90-1753811532-370x500.webp">
+                    <div class="product-card" id="prod-205" data-id="205" data-name="Camisa a Cuadros" data-price="16000" data-category="ninos" data-img="https://www.lacasitadeblanca.es/resources/cache/camisa-para-nino-de-algodon-coleccion-leicester-712493-90-1753811532-370x500.webp">
                         <div class="product-image">
-                            <img src="https://www.lacasitadeblanca.es/resources/cache/camisa-para-nino-de-algodon-coleccion-leicester-712493-90-1753811532-370x500.webp" alt="Camisa">
+                            <img src="https://www.lacasitadeblanca.es/resources/cache/camisa-para-nino-de-algodon-coleccion-leicester-712493-90-1753811532-370x500.webp" alt="Camisa" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('205')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niños</span>
-                            <h3>Camisa a Cuadros</h3>
-                            <p class="price">$16.000</p>
+                            <h3 class="editable-text" data-field="name">Camisa a Cuadros</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">16.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="206" data-name="Bermuda Cargo" data-price="12500" data-category="ninos" data-img="https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-206" data-id="206" data-name="Bermuda Cargo" data-price="12500" data-category="ninos" data-img="https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?q=80&w=600&auto=format&fit=crop" alt="Bermuda">
+                            <img src="https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?q=80&w=600&auto=format&fit=crop" alt="Bermuda" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('206')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niños</span>
-                            <h3>Bermuda Cargo</h3>
-                            <p class="price">$12.500</p>
+                            <h3 class="editable-text" data-field="name">Bermuda Cargo</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">12.500</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
                     <!-- NIÑAS -->
-                    <div class="product-card" data-id="207" data-name="Vestido Floral" data-price="18000" data-category="ninas" data-img="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-207" data-id="207" data-name="Vestido Floral" data-price="18000" data-category="ninas" data-img="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?q=80&w=600&auto=format&fit=crop" alt="Vestido">
+                            <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?q=80&w=600&auto=format&fit=crop" alt="Vestido" class="editable-img">
                             <span class="tag new">NUEVO</span>
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('207')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niñas</span>
-                            <h3>Vestido Floral</h3>
-                            <p class="price">$18.000</p>
+                            <h3 class="editable-text" data-field="name">Vestido Floral</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">18.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="208" data-name="Campera de Jean" data-price="25000" data-category="ninas" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyENX6uZJ_uICEu2xuBzB9PElykfmBxOrAhQ&s">
+                    <div class="product-card" id="prod-208" data-id="208" data-name="Campera de Jean" data-price="25000" data-category="ninas" data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyENX6uZJ_uICEu2xuBzB9PElykfmBxOrAhQ&s">
                         <div class="product-image">
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyENX6uZJ_uICEu2xuBzB9PElykfmBxOrAhQ&s" alt="Campera">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyENX6uZJ_uICEu2xuBzB9PElykfmBxOrAhQ&s" alt="Campera" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('208')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niñas</span>
-                            <h3>Campera de Jean</h3>
-                            <p class="price">$25.000</p>
+                            <h3 class="editable-text" data-field="name">Campera de Jean</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">25.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="209" data-name="Leggins Estampadas" data-price="8000" data-category="ninas" data-img="https://i5.walmartimages.com/asr/b67db271-c9b4-4e25-9a52-ddd9e41f996f.203e42276ccd0b739c5bcd97914234f2.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF">
+                    <div class="product-card" id="prod-209" data-id="209" data-name="Leggins Estampadas" data-price="8000" data-category="ninas" data-img="https://i5.walmartimages.com/asr/b67db271-c9b4-4e25-9a52-ddd9e41f996f.203e42276ccd0b739c5bcd97914234f2.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF">
                         <div class="product-image">
-                            <img src="https://i5.walmartimages.com/asr/b67db271-c9b4-4e25-9a52-ddd9e41f996f.203e42276ccd0b739c5bcd97914234f2.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Leggins">
+                            <img src="https://i5.walmartimages.com/asr/b67db271-c9b4-4e25-9a52-ddd9e41f996f.203e42276ccd0b739c5bcd97914234f2.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Leggins" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('209')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niñas</span>
-                            <h3>Leggins Estampadas</h3>
-                            <p class="price">$8.000</p>
+                            <h3 class="editable-text" data-field="name">Leggins Estampadas</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">8.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="210" data-name="Pollera de Tul" data-price="11000" data-category="ninas" data-img="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-210" data-id="210" data-name="Pollera de Tul" data-price="11000" data-category="ninas" data-img="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?q=80&w=600&auto=format&fit=crop" alt="Pollera">
+                            <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?q=80&w=600&auto=format&fit=crop" alt="Pollera" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('210')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niñas</span>
-                            <h3>Pollera de Tul</h3>
-                            <p class="price">$11.000</p>
+                            <h3 class="editable-text" data-field="name">Pollera de Tul</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">11.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="211" data-name="Sandalias Verano" data-price="13500" data-category="ninas" data-img="https://i.pinimg.com/474x/5e/d4/9a/5ed49a6e5b7a9be48145db9f13281d44.jpg">
+                    <div class="product-card" id="prod-211" data-id="211" data-name="Sandalias Verano" data-price="13500" data-category="ninas" data-img="https://i.pinimg.com/474x/5e/d4/9a/5ed49a6e5b7a9be48145db9f13281d44.jpg">
                         <div class="product-image">
-                            <img src="https://i.pinimg.com/474x/5e/d4/9a/5ed49a6e5b7a9be48145db9f13281d44.jpg" alt="Sandalias">
+                            <img src="https://i.pinimg.com/474x/5e/d4/9a/5ed49a6e5b7a9be48145db9f13281d44.jpg" alt="Sandalias" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('211')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niñas</span>
-                            <h3>Sandalias Verano</h3>
-                            <p class="price">$13.500</p>
+                            <h3 class="editable-text" data-field="name">Sandalias Verano</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">13.500</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="212" data-name="Vestido de Fiesta" data-price="28000" data-category="ninas" data-img="https://images.unsplash.com/photo-1604467794349-0b74285de7e7?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-212" data-id="212" data-name="Vestido de Fiesta" data-price="28000" data-category="ninas" data-img="https://images.unsplash.com/photo-1604467794349-0b74285de7e7?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1604467794349-0b74285de7e7?q=80&w=600&auto=format&fit=crop" alt="Vestido Fiesta">
+                            <img src="https://images.unsplash.com/photo-1604467794349-0b74285de7e7?q=80&w=600&auto=format&fit=crop" alt="Vestido Fiesta" class="editable-img">
                             <span class="tag new">NUEVO</span>
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('212')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Niñas</span>
-                            <h3>Vestido de Fiesta</h3>
-                            <p class="price">$28.000</p>
+                            <h3 class="editable-text" data-field="name">Vestido de Fiesta</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">28.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
                     <!-- BEBÉS -->
-                    <div class="product-card" data-id="213" data-name="Enterito Algodón" data-price="10500" data-category="bebes" data-img="https://images.unsplash.com/photo-1522771930-78848d9293e8?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-213" data-id="213" data-name="Enterito Algodón" data-price="10500" data-category="bebes" data-img="https://images.unsplash.com/photo-1522771930-78848d9293e8?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1522771930-78848d9293e8?q=80&w=600&auto=format&fit=crop" alt="Enterito">
+                            <img src="https://images.unsplash.com/photo-1522771930-78848d9293e8?q=80&w=600&auto=format&fit=crop" alt="Enterito" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('213')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Bebés</span>
-                            <h3>Enterito Algodón</h3>
-                            <p class="price">$10.500</p>
+                            <h3 class="editable-text" data-field="name">Enterito Algodón</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">10.500</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="214" data-name="Pack x3 Bodys" data-price="14000" data-category="bebes" data-img="https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-214" data-id="214" data-name="Pack x3 Bodys" data-price="14000" data-category="bebes" data-img="https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600&auto=format&fit=crop" alt="Body">
+                            <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600&auto=format&fit=crop" alt="Body" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('214')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Bebés</span>
-                            <h3>Pack x3 Bodys</h3>
-                            <p class="price">$14.000</p>
+                            <h3 class="editable-text" data-field="name">Pack x3 Bodys</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">14.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="215" data-name="Gorrito de Lana" data-price="7000" data-category="bebes" data-img="https://images.unsplash.com/photo-1545558014-8692077e9b5c?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-215" data-id="215" data-name="Gorrito de Lana" data-price="7000" data-category="bebes" data-img="https://images.unsplash.com/photo-1545558014-8692077e9b5c?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?q=80&w=600&auto=format&fit=crop" alt="Gorrito">
+                            <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?q=80&w=600&auto=format&fit=crop" alt="Gorrito" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('215')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Bebés</span>
-                            <h3>Gorrito de Lana</h3>
-                            <p class="price">$7.000</p>
+                            <h3 class="editable-text" data-field="name">Gorrito de Lana</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">7.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="216" data-name="Ajuar Nacimiento" data-price="22000" data-category="bebes" data-img="https://babyyuval.pe/9096-superlarge_default/ajuar-de-2-piezas-de-100-algodon-bear-face.jpg">
+                    <div class="product-card" id="prod-216" data-id="216" data-name="Ajuar Nacimiento" data-price="22000" data-category="bebes" data-img="https://babyyuval.pe/9096-superlarge_default/ajuar-de-2-piezas-de-100-algodon-bear-face.jpg">
                         <div class="product-image">
-                            <img src="https://babyyuval.pe/9096-superlarge_default/ajuar-de-2-piezas-de-100-algodon-bear-face.jpg" alt="Ajuar">
+                            <img src="https://babyyuval.pe/9096-superlarge_default/ajuar-de-2-piezas-de-100-algodon-bear-face.jpg" alt="Ajuar" class="editable-img">
                             <span class="tag new">NUEVO</span>
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('216')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Bebés</span>
-                            <h3>Ajuar Nacimiento</h3>
-                            <p class="price">$22.000</p>
+                            <h3 class="editable-text" data-field="name">Ajuar Nacimiento</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">22.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="217" data-name="Jardinero de Jean" data-price="19000" data-category="bebes" data-img="https://images.unsplash.com/photo-1513159446162-54eb8bdaa79b?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-217" data-id="217" data-name="Jardinero de Jean" data-price="19000" data-category="bebes" data-img="https://images.unsplash.com/photo-1513159446162-54eb8bdaa79b?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1513159446162-54eb8bdaa79b?q=80&w=600&auto=format&fit=crop" alt="Jardinero">
+                            <img src="https://images.unsplash.com/photo-1513159446162-54eb8bdaa79b?q=80&w=600&auto=format&fit=crop" alt="Jardinero" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('217')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Bebés</span>
-                            <h3>Jardinero de Jean</h3>
-                            <p class="price">$19.000</p>
+                            <h3 class="editable-text" data-field="name">Jardinero de Jean</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">19.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
                     <!-- ACCESORIOS -->
-                    <div class="product-card" data-id="218" data-name="Gorra Clásica" data-price="6500" data-category="accesorios" data-img="https://i.pinimg.com/originals/50/04/32/50043293f66a83f41af240f4a19bc9e6.jpg">
+                    <div class="product-card" id="prod-218" data-id="218" data-name="Gorra Clásica" data-price="6500" data-category="accesorios" data-img="https://i.pinimg.com/originals/50/04/32/50043293f66a83f41af240f4a19bc9e6.jpg">
                         <div class="product-image">
-                            <img src="https://i.pinimg.com/originals/50/04/32/50043293f66a83f41af240f4a19bc9e6.jpg" alt="Gorra">
+                            <img src="https://i.pinimg.com/originals/50/04/32/50043293f66a83f41af240f4a19bc9e6.jpg" alt="Gorra" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('218')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Accesorios</span>
-                            <h3>Gorra Clásica</h3>
-                            <p class="price">$6.500</p>
+                            <h3 class="editable-text" data-field="name">Gorra Clásica</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">6.500</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="219" data-name="Mochila Escolar" data-price="18000" data-category="accesorios" data-img="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-219" data-id="219" data-name="Mochila Escolar" data-price="18000" data-category="accesorios" data-img="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600&auto=format&fit=crop" alt="Mochila">
+                            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600&auto=format&fit=crop" alt="Mochila" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('219')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Accesorios</span>
-                            <h3>Mochila Escolar</h3>
-                            <p class="price">$18.000</p>
+                            <h3 class="editable-text" data-field="name">Mochila Escolar</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">18.000</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
 
-                    <div class="product-card" data-id="220" data-name="Vincha con Flores" data-price="9500" data-category="accesorios" data-img="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=600&auto=format&fit=crop">
+                    <div class="product-card" id="prod-220" data-id="220" data-name="Vincha con Flores" data-price="9500" data-category="accesorios" data-img="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=600&auto=format&fit=crop">
                         <div class="product-image">
-                            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=600&auto=format&fit=crop" alt="Cintillo">
+                            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=600&auto=format&fit=crop" alt="Cintillo" class="editable-img">
                             <div class="product-overlay"><button class="quick-view"><i class="fa-solid fa-eye"></i></button></div>
+                            <button class="admin-edit-img-btn" style="display:none;" onclick="triggerEditImage('220')"><i class="fa-solid fa-camera"></i></button>
                         </div>
                         <div class="product-info">
                             <span class="category-text">Accesorios</span>
-                            <h3>Vincha con Flores</h3>
-                            <p class="price">$9.500</p>
+                            <h3 class="editable-text" data-field="name">Vincha con Flores</h3>
+                            <p class="price">$<span class="editable-price" data-field="price">9.500</span></p>
                             <button class="add-to-cart-btn"><i class="fa-solid fa-bag-shopping"></i> Añadir</button>
                         </div>
                     </div>
@@ -441,9 +465,7 @@
         </div>
     </main>
 
-    <!-- =========================================
-         FOOTER (Sincronizado)
-    ========================================== -->
+    <!-- FOOTER -->
     <footer class="main-footer">
         <div class="custom-shape-divider-top">
             <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -459,7 +481,7 @@
                 <p>Moda infantil pensada para jugar, soñar y crecer. Calidad garantizada.</p>
                 <div class="social-links-footer">
                     <a href="https://www.instagram.com/mianto_kids/?hl=es" target="_blank" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://wa.me/5491153482047" target="_blank" class="social-circle"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://wa.me/59164654519" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
             <div class="footer-column">
@@ -475,7 +497,7 @@
                 <h4>Contáctanos</h4>
                 <ul class="contact-data">
                     <li><i class="fa-solid fa-location-dot"></i> Washington 2715, Villa José León Suárez</li>
-                    <li><i class="fa-solid fa-phone"></i> +54 9 11 5348-2047</li>
+                    <li><i class="fa-solid fa-phone"></i> +591 64654519</li>
                 </ul>
             </div>
         </div>
@@ -484,9 +506,7 @@
         </div>
     </footer>
 
-    <!-- =========================================
-         MODALES (Sincronizado)
-    ========================================== -->
+    <!-- MODALES -->
     <div id="login-modal" class="modal-backdrop">
         <div class="modal-window login-design">
             <span class="close-modal">&times;</span>
@@ -498,8 +518,8 @@
                 <div class="tab-content active" id="login-tab">
                     <h3>¡Qué bueno verte de nuevo!</h3>
                     <form id="login-form">
-                        <div class="input-group"><i class="fa-solid fa-user"></i><input type="text" id="login-username" placeholder="Nombre de usuario" required></div>
-                        <div class="input-group"><i class="fa-solid fa-lock"></i><input type="password" placeholder="Contraseña" required></div>
+                        <div class="input-group"><i class="fa-solid fa-user"></i><input type="text" id="login-username" placeholder="Usuario / Correo" required></div>
+                        <div class="input-group"><i class="fa-solid fa-lock"></i><input type="password" id="login-password" placeholder="Contraseña" required></div>
                         <button type="submit" class="modal-main-btn">INGRESAR</button>
                     </form>
                 </div>
@@ -535,6 +555,9 @@
             <div class="cart-content-wrapper">
                 <div class="cart-header">
                     <h3>Tu Carrito <i class="fa-solid fa-basket-shopping"></i></h3>
+                    <div id="cart-timer-display" class="timer-text" style="display:none;">
+                        Expira en: <span id="time-remaining">05:00</span>
+                    </div>
                 </div>
                 
                 <div id="cart-items-container" class="cart-items-list">
@@ -557,8 +580,23 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal Success -->
+    <div id="success-modal" class="modal-backdrop">
+        <div class="modal-window success-design">
+            <span class="close-modal">&times;</span>
+            <div class="success-content">
+                <i class="fa-solid fa-envelope-circle-check fa-bounce"></i>
+                <h2>¡Gracias por unirte!</h2>
+                <p>Hemos enviado un correo de confirmación a tu dirección.</p>
+                <p><strong>Gracias por apoyar este emprendimiento ❤️</strong></p>
+                <p>Pronto recibirás novedades exclusivas de Mianto Kids.</p>
+                <button class="modal-main-btn" onclick="document.getElementById('success-modal').classList.remove('active')">Entendido</button>
+            </div>
+        </div>
+    </div>
     
-    <a href="https://wa.me/5491153482047" class="whatsapp-float animate__animated animate__bounceIn" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://wa.me/59164654519" class="whatsapp-float animate__animated animate__bounceIn" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
 
     <script src="main.js"></script>
 </body>
